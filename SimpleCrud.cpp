@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <vector>
 
 // Classe Cliente
 class Cliente
@@ -61,14 +62,174 @@ void Cliente::SetNome(std::string _nome)
     this->Nome = _nome;
 }
 
-// Definindo o Número de Clientes
+// Inicializando o Número de Clientes
 int Cliente::NumClientes = 0;
+
+// Classe Sistema
+class Sistema
+{
+private:
+    // Vetor de Clientes
+    std::vector<Cliente> User;
+
+    // Variável de Controle do Nome
+    std::string SNome;
+
+public:
+    // Constructor
+    Sistema();
+
+    // Destructor
+    ~Sistema();
+
+    // Cadastrar
+    void Cadastrar();
+
+    // Listar
+    void Listar();
+
+    // Editar
+    void Editar();
+
+    // Exluir
+    void Excluir();
+};
+
+// Constructor
+Sistema::Sistema()
+{
+}
+
+// Destructor
+Sistema::~Sistema()
+{
+}
+
+// Cadastrar Cliente
+void Sistema::Cadastrar()
+{
+    // Variável de Controle do Cadastro
+    std::string Aux;
+
+    while (Aux != "0")
+    {
+        system("cls");
+        std::cout << "\nCadastro de Cliente\n\n";
+        std::cout << "Digite o Nome do Cliente: ";
+        std::getline(std::cin, SNome);
+        User.push_back(Cliente(SNome));
+
+        std::cout << "\nLog - Cadastro Concluído Com Sucesso!\n\n";
+        std::cout << "Deseja Cadastrar Um Novo Cliente?\n\n[1] - Sim\n[0] - Nao\n";
+        std::cout << "Opcao: ";
+        std::getline(std::cin, Aux);
+    }
+}
+
+// Listar Clientes
+void Sistema::Listar()
+{
+    std::cout << "\nLista de Clientes\n\n";
+
+    // Verificando Se a Lista Estiver Vazia
+    if (User.empty())
+    {
+        std::cout << "[LOG] - Nenhum Cliente Cadastrado!\n\n";
+        system("pause");
+        return;
+    }
+
+    // Percorrendo o Vetor de Clientes
+    for (auto &Aux : User)
+    {
+        std::cout << "[" << Aux.GetID() << "]" << " - " << Aux.GetNome() << std::endl;
+    }
+    system("pause");
+    return;
+}
+
+// Edutar Cliente
+void Sistema::Editar()
+
+{
+    // Variável de Control do ID
+    int AuxID;
+
+    // Variável de Controle de Alteração de Nome
+    std::string AuxNome;
+
+    std::cout << "\nEditar de Cliente\n\n";
+
+    // Verificando Se a Lista Estiver Vazia
+    if (User.empty())
+    {
+        std::cout << "[LOG] - Nenhum Cliente Encontrado!\n\n";
+        system("pause");
+        return;
+    }
+
+    // Buscando O ID do Usuário
+    std::cout << "Digite o ID do Cliente: ";
+    std::cin >> AuxID;
+
+    // Percorrendo o Vetor de Clientes
+    for (auto &Aux : User)
+    {
+        if (Aux.GetID() == AuxID)
+        {
+            std::cout << "Dite Um Novo Nome Para o Cliente: ";
+            std::cin.ignore();
+            std::getline(std::cin, AuxNome);
+            Aux.SetNome(AuxNome);
+            return;
+        }
+    }
+    std::cout << "[LOG] - ID Nao Encontrado!\n\n";
+    system("pause");
+}
+
+// Excluir Cliente
+void Sistema::Excluir()
+{
+    // Variável de Control do ID
+    int AuxID;
+
+    std::cout << "\nExcluir Cliente\n\n";
+
+    // Verificando Se a Lista Estiver Vazia
+    if (User.empty())
+    {
+        std::cout << "[LOG] - Nenhum Cliente Encontrado!\n\n";
+        system("pause");
+        return;
+    }
+
+    // Buscando O ID do Usuário
+    std::cout << "Digite o ID do Cliente: ";
+    std::cin >> AuxID;
+
+    // Percorrendo o Vetor de Clientes
+    for (auto Aux = User.begin(); Aux != User.end(); Aux++)
+    {
+        if (Aux->GetID() == AuxID)
+        {
+            User.erase(Aux);
+            return;
+        }
+    }
+    std::cout << "[LOG] - ID Nao Encontrado!\n\n";
+    system("pause");
+}
 
 // Menu Principal
 void Menu()
 {
 
+    // Variável de Controle do Menu
     std::string OP;
+
+    // Instanciando Sistema
+    Sistema Sys;
 
     while (OP != "0")
     {
@@ -77,34 +238,34 @@ void Menu()
 
         // Menu de Contexto
         std::cout << "Menu de Cadastros\n\n";
-        std::cout << "[1] - Listar Clientes\n";
-        std::cout << "[2] - Cadastrar Clientes\n";
+        std::cout << "[1] - Cadastrar Clientes\n";
+        std::cout << "[2] - Listar Clientes\n";
         std::cout << "[3] - Editar Clientes\n";
         std::cout << "[4] - Excluir Clientes\n";
         std::cout << "[0] - Sair\n\n";
-        std::cout << "Opcao:  ";
+        std::cout << "Opcao: ";
         std::getline(std::cin, OP);
 
-        //
+        // Seleção no Menu de Opções
         if (OP == "1")
         {
-            /* code */
+            Sys.Cadastrar();
         }
         else if (OP == "2")
         {
-            /* code */
+            Sys.Listar();
         }
         else if (OP == "3")
         {
-            /* code */
+            Sys.Editar();
         }
         else if (OP == "4")
         {
-            /* code */
+            Sys.Excluir();
         }
         else if (OP == "0")
         {
-            continue;
+            break;
         }
     }
 }
