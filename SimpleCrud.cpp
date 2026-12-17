@@ -1,3 +1,16 @@
+/*
+====================================================================================================
+====================================== Sistema Básico de CRUD ======================================
+- Sistema Básico de CRUD Com A Utilização de Vetores, Controle de Fluxos e Laços de Repetição.
+
+- Autor: Jairdesson da Rocha Mariano
+- Email: jairdesson@gmail.com
+- Versão: 1.0.0.0
+- 17/12/2026
+- Copyright (c) 2026 Jairdesson da Rocha Mariano
+====================================================================================================
+*/
+
 #include <iostream>
 #include <string>
 #include <vector>
@@ -281,3 +294,19 @@ int main()
 
     return 0;
 }
+
+/*
+====================================================================================================
+====================================== Sistema Básico de CRUD ======================================
+- Objetivo: Criar Um Sistema Básico Utilizando Controles de Fluxo Básico, Laços de Repetição e 
+Estruturas Básicas Apresentadas Em Qualquer Curso Básico de Programação.
+
+Observações:
+- O Código Não Apresenta Namespace Padrão Propositalmente "using namespace std";
+- O Código Tem Uma Variável de Controle Que Pode Ser Utilizada e Inicializada em Versões 
+Anteriores do C++;
+- O Código Foi Inscrito em Um Único Arquivo Para Que Fique de Fácil Entendimento Para Iniciantes;
+- O Código Possuí Identação Padrão do Visual Studio Code
+- O Código Não Trata Os Caracteres Especiais e Dispesa o Uso do "system("chcp 1252 > nul")"
+====================================================================================================
+*/
